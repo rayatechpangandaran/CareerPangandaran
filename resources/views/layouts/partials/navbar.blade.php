@@ -3,8 +3,7 @@
 
         <!-- BRAND -->
         <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-            <img src="https://logo.com/image-cdn/images/kts928pd/production/02ba3c116fb88ba0ecebba006e2f94ee1fc7d509-335x328.png?w=1080&q=72&fm=webp"
-                alt="Logo" class="brand-logo">
+            <img src="{{ asset('assets/img/logoCareer.jpeg') }}" alt="Logo" class="brand-logo">
             <span class="fw-bold brand-text">CareerPangandaran.id</span>
         </a>
 
@@ -16,10 +15,17 @@
         <!-- MENU -->
         <div class="collapse navbar-collapse" id="navMenu">
             <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-                <li class="nav-item"><a class="nav-link active" href="{{ route('home') }}">Beranda</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Tentang Kami</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Mitra</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Kontak</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}"
+                        href="{{ route('home') }}">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Lowongan Kerja</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('about.index') ? 'active' : '' }}"
+                        href="{{ route('about.index') }}">Tentang Kami</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('public.articles.*') ? 'active' : '' }}"
+                        href="{{ route('public.articles.index') }}">Artikel</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('mitraList.*') ? 'active' : '' }}"
+                        href="{{ route('mitraList') }}">Mitra</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}"
+                        href="{{ route('contact') }}">Kontak</a></li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 profile-trigger" href="#"
                         role="button" data-bs-toggle="dropdown" aria-expanded="false">

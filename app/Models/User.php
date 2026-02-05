@@ -28,6 +28,9 @@ class User extends Authenticatable
         'avatar',
         'role',
         'is_active',
+        'verification_code',
+        'reset_token',
+        'reset_token_expired_at',
         'email_verified_at',
         'last_login_at',
     ];
@@ -85,6 +88,31 @@ class User extends Authenticatable
     public function adminlte_desc()
     {
         return ucfirst($this->role ?? 'User');
+    }
+
+    public function articles()
+    {
+        return $this->hasMany(Article::class, 'author_id', 'user_id');
+    }
+
+    public function likedArticles()
+    {
+        return $this->belongsToMany(
+            Article::class,
+            'article_likes',
+            'user_id',    
+            'article_id'  
+        )->withTimestamps();
+    }
+
+    public function bookmarkedArticles()
+    {
+        return $this->belongsToMany(
+            Article::class,
+            'article_bookmarks',
+            'user_id',
+            'article_id'
+        )->withTimestamps();
     }
 
 }

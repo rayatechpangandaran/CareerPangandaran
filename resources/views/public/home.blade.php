@@ -309,33 +309,39 @@
         </div>
     </section>
 
+
+    <!-- AWAS JANGAN DIRUSAK YA INI SECTION BAGIAN ARTIKEL HEHE -->
+
     <section class="container my-5">
         <div class="row g-4">
-
-            <!-- CAROUSEL -->
-            <div class="col-lg-8">
-                <div id="artikelCarousel" class="carousel slide article-carousel shadow-sm rounded-4 overflow-hidden"
+            <div class="col-lg-6">
+                <div id="artikelCarousel" class="carousel slide shadow-sm rounded-4 overflow-hidden"
                     data-bs-ride="carousel">
 
                     <div class="carousel-inner">
 
-                        <div class="carousel-item active">
-                            <img src="https://images.pexels.com/photos/33935830/pexels-photo-33935830.jpeg"
-                                class="d-block w-100">
-                            <div class="carousel-caption text-start">
-                                <h5 class="fw-bold">Tips Melamar Kerja yang Benar</h5>
-                                <p class="small">Panduan singkat agar lolos seleksi</p>
-                            </div>
-                        </div>
+                        @forelse ($carouselArtikel as $i => $artikel)
+                            <div class="carousel-item {{ $i === 0 ? 'active' : '' }}">
+                                <img src="{{ asset('storage/' . $artikel->thumbnail) }}" class="d-block w-100"
+                                    alt="{{ $artikel->title }}" style="height: 580px">
 
-                        <div class="carousel-item">
-                            <img src="https://images.pexels.com/photos/6794966/pexels-photo-6794966.jpeg"
-                                class="d-block w-100">
-                            <div class="carousel-caption text-start">
-                                <h5 class="fw-bold">UMKM Lokal Buka Lowongan</h5>
-                                <p class="small">Peluang kerja terbaru di Pangandaran</p>
+                                <div class="carousel-caption text-start">
+                                    <h5 class="fw-bold">{{ $artikel->title }}</h5>
+
+                                    <a href="{{ route('public.articles.show', $artikel->slug) }}"
+                                        class="btn btn-sm btn-light">
+                                        Baca Artikel
+                                    </a>
+                                </div>
                             </div>
-                        </div>
+                        @empty
+                            <div class="carousel-item active">
+                                <img src="https://via.placeholder.com/800x400" class="d-block w-100">
+                                <div class="carousel-caption">
+                                    <p>Belum ada artikel</p>
+                                </div>
+                            </div>
+                        @endforelse
 
                     </div>
 
@@ -343,6 +349,7 @@
                         data-bs-slide="prev">
                         <span class="carousel-control-prev-icon"></span>
                     </button>
+
                     <button class="carousel-control-next" type="button" data-bs-target="#artikelCarousel"
                         data-bs-slide="next">
                         <span class="carousel-control-next-icon"></span>
@@ -351,58 +358,52 @@
                 </div>
             </div>
 
-            <!-- LIST ARTIKEL -->
-            <div class="col-lg-4">
+            <div class="col-lg-6">
                 <div class="card shadow-sm rounded-4">
                     <div class="card-body">
                         <h6 class="fw-bold mb-3">Artikel Terbaru</h6>
 
-                        <ul class="list-unstyled article-list">
-                            <ul class="list-unstyled article-list">
-
+                        <ul class="list-unstyled">
+                            @forelse ($artikelTerbaru as $artikel)
                                 <li class="d-flex gap-3 mb-3">
-                                    <img src="https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg"
-                                        class="article-thumb" alt="">
-                                    <div class="article-content">
-                                        <a href="#" class="article-title">
-                                            Cara Membuat CV Menarik
-                                        </a>
-                                        <p class="article-excerpt">
-                                            Tips singkat membuat CV profesional agar cepat dilirik HRD.
-                                        </p>
-                                        <small class="text-muted">2 hari lalu</small>
-                                    </div>
-                                </li>
 
-                                <li class="d-flex gap-3 mb-3">
-                                    <img src="https://images.pexels.com/photos/7942132/pexels-photo-7942132.jpeg"
-                                        class="article-thumb" alt="">
-                                    <div class="article-content">
-                                        <a href="#" class="article-title">
-                                            Lowongan Hotel & Pariwisata
-                                        </a>
-                                        <p class="article-excerpt">
-                                            Daftar lowongan terbaru sektor hotel, travel, dan pariwisata.
-                                        </p>
-                                        <small class="text-muted">5 hari lalu</small>
-                                    </div>
-                                </li>
+                                    <img src="{{ asset('storage/' . $artikel->thumbnail) }}" height="80px"
+                                        width="80px" class="rounded">
 
-                                <li class="d-flex gap-3">
-                                    <img src="https://images.pexels.com/photos/3801439/pexels-photo-3801439.jpeg"
-                                        class="article-thumb" alt="">
-                                    <div class="article-content">
-                                        <a href="#" class="article-title">
-                                            UMKM Cari Admin & Kasir
+                                    <div class="flex-grow-1">
+                                        <a href="{{ route('public.articles.show', $artikel->slug) }}"
+                                            class="fw-semibold d-block text-dark text-decoration-none">
+                                            {{ $artikel->title }}
                                         </a>
-                                        <p class="article-excerpt">
-                                            Peluang kerja di UMKM sekitar untuk posisi admin dan kasir.
-                                        </p>
-                                        <small class="text-muted">1 minggu lalu</small>
-                                    </div>
-                                </li>
 
-                            </ul>
+                                        <small class="text-muted d-block mb-1">
+                                            {{ $artikel->created_at->diffForHumans() }}
+                                        </small>
+
+                                        {{-- INFO LIKE & BOOKMARK (READ ONLY) --}}
+                                        <div class="d-flex gap-3 text-muted small"
+                                            title="Login untuk menyukai atau menyimpan artikel">
+                                            <span>
+                                                <i class="fas fa-thumbs-up"></i>
+                                                {{ $artikel->likes_count }}
+                                            </span>
+
+                                            <span>
+                                                <i class="fas fa-bookmark"></i>
+                                                {{ $artikel->bookmarks_count }}
+                                            </span>
+                                            <span>
+                                                <i class="fas fa-eye"></i>
+                                                {{ number_format($artikel->views) }}x Dilihat
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                </li>
+                            @empty
+                                <li class="text-muted">Belum ada artikel</li>
+                            @endforelse
+                        </ul>
                     </div>
                 </div>
             </div>

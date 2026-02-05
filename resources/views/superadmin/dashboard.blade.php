@@ -12,7 +12,10 @@
             Halo {{ auth()->user()->nama }}
         </div>
     </div>
+    @include('superadmin.components.logout-modal')
+    @include('superadmin.components.toastr')
 @stop
+
 @section('footer')
-    @include('components.logout-modal')
+
 @endsection

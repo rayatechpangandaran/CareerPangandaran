@@ -148,8 +148,9 @@ return [
         ],
         [
             'text' => 'Logout',
+            'url' => '#',
             'icon' => 'fas fa-sign-out-alt',
-            'onclick' => "event.preventDefault(); $('#logoutModal').modal('show')",
+            'id' => 'btn-logout',
         ],
     ],
 
@@ -332,52 +333,77 @@ return [
          // ===== DASHBOARD =====
         [
             'text' => 'Dashboard',
-            'route' => 'dashboard',
+            'route' => 'superadmin.dashboard',
             'icon' => 'fas fa-fw fa-tachometer-alt',
         ],
-
-        // ===== USERS =====
         [
+            'text' => 'Request',
+            'route' => 'superadmin.usaha.index',
+            'icon' => 'fas fa-fw fa-handshake',
+             'active' => ['superadmin/usaha', 'superadmin/usaha/*'],
+        ],
+         [
             'text' => 'Users',
             'route' => '',
             'icon' => 'fas fa-fw fa-users',
         ],
-
-        // ===== REQUEST =====
+         // ===== MASTER (SUBMENU) =====
         [
-            'text' => 'Request',
-            'route' => '',
-            'icon' => 'fas fa-fw fa-inbox',
-        ],
-
-        // ===== MASTER (SUBMENU) =====
-        [
-            'text' => 'Master',
+            'text' => 'Data Master',
             'icon' => 'fas fa-fw fa-database',
+
+            // PARENT MENU AKTIF
+            'active' => ['superadmin/articles', 'superadmin/articles/*'],
+
             'submenu' => [
-                [
-                    'text' => 'Master 1',
-                    'route' => '',
-                    'icon' => 'fas fa-fw fa-circle',
-                ],
-                [
-                    'text' => 'Master 2',
-                    'route' => '',
-                    'icon' => 'fas fa-fw fa-circle',
-                ],
-                [
-                    'text' => 'Master 3',
-                    'route' => '',
-                    'icon' => 'fas fa-fw fa-circle',
+                    [
+                        'text' => 'Mitra Usaha',
+                        'route' => 'mitra.index',
+                        'icon' => 'fas fa-fw fa-handshake',
+                        'active' => ['superadmin/mitra', 'superadmin/mitra/*'],
+                    ],
+                    [
+                        'text' => 'Lowongan Kerja',
+                        'route' => '',
+                        'icon' => 'fas fa-fw fa-th-list',
+                    ],
+                    [
+                        'text' => 'Artikel',
+                        'route' => 'articles.index',
+                        'icon' => 'fas fa-fw fa-newspaper',
+
+                        // AKTIF DI:
+                        // index, create, edit, show
+                        'active' => ['superadmin/articles', 'superadmin/articles/*'],
+                    ],
+
+                    [
+                        'text' => 'FAQ',
+                        'route' => 'faqs.index',
+                        'icon' => 'fas fa-fw fa-inbox',
+                    ],
                 ],
             ],
-        ],
 
-        // ===== SETTINGS =====
+        
         [
             'text' => 'Settings',
             'route' => '',
             'icon' => 'fas fa-fw fa-cog',
+            'submenu' => [
+                [
+                    'text' => 'Contact',
+                    'route' => 'superadmin.contacts.index',
+                    'icon' => 'fas fa-fw fa-envelope',
+                ],
+
+
+                [
+                    'text' => 'About',
+                    'route' => 'superadmin.about.index',
+                    'icon' => 'fas fa-fw fa-info',
+                ],
+            ],
         ],
     ],
 
@@ -416,6 +442,7 @@ return [
     */
 
     'plugins' => [
+
         'Datatables' => [
             'active' => false,
             'files' => [
@@ -462,7 +489,7 @@ return [
             ],
         ],
         'Sweetalert2' => [
-            'active' => false,
+            'active' => true,
             'files' => [
                 [
                     'type' => 'js',
@@ -471,6 +498,7 @@ return [
                 ],
             ],
         ],
+
         'Pace' => [
             'active' => false,
             'files' => [
@@ -487,6 +515,10 @@ return [
             ],
         ],
     ],
+    'extra_css' => [
+        'css/custom-table.css',
+    ],
+
 
     /*
     |--------------------------------------------------------------------------

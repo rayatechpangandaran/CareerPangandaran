@@ -8,8 +8,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('assets/css/login.css') }}">
+    <link rel="shortcut icon" href="{{ asset('assets/img/logoCareer.jpeg') }}" type="image/jpeg">
 
-    @vite(['resources/css/auth/login.css'])
 
 </head>
 
@@ -19,7 +20,6 @@
 
         <!-- LEFT INFO -->
         <div class="col-md-6 login-left d-flex flex-column justify-content-center">
-
             <h2>CareerPangandaran.id</h2>
             <p class="mt-3">
                 Masuk untuk mencari lowongan terbaik atau pasang lowongan
@@ -41,26 +41,39 @@
                 @csrf
                 <div class="mb-3">
                     <label>Email</label>
-                    <input type="email" name="email" class="form-control" placeholder="email@example.com">
+                    <input type="email" name="email" value="{{ old('email') }}"
+                        class="form-control @error('email') is-invalid @enderror" placeholder="email@example.com">
+                    @error('email')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                    @enderror
                 </div>
 
                 <div class="mb-3">
                     <label>Password</label>
                     <div class="password-wrapper">
-                        <input type="password" name="password" id="passwordLogin" class="form-control" placeholder="">
-                        <span class="toggle-password" data-target="passwordLogin" data-bs-toggle="tooltip"
-                            data-bs-placement="top" title="Lihat Password">
+                        <input type="password" name="password" id="passwordLogin"
+                            class="form-control @error('password') is-invalid @enderror" placeholder="">
+                        <span class="toggle-password" data-target="passwordLogin" data-bs-placement="top"
+                            title="Lihat Password">
                             <i class="fa-solid fa-eye"></i>
                         </span>
+                        @error('password')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
                 </div>
 
                 <div class="d-flex justify-content-between mb-3">
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox">
-                        <label class="form-check-label">Ingat saya</label>
+                        <input class="form-check-input" type="checkbox" name="remember" id="remember">
+                        <label class="form-check-label" for="remember">Ingat saya</label>
                     </div>
-                    <a href="#" class="text-decoration-none text-warning fw-semibold">
+
+                    <a href="{{ route('password.request') }}" class="text-decoration-none text-warning fw-semibold">
                         Lupa password?
                     </a>
                 </div>
@@ -133,22 +146,25 @@
                         </p>
                     </div>
 
-                    <form>
-
+                    <form action="{{ route('register') }}" method="POST">
+                        @csrf
                         <div class="mb-3">
                             <label class="form-label">Nama Lengkap</label>
-                            <input type="text" class="form-control" placeholder="Nama lengkap Anda">
+                            <input type="text" class="form-control" name="nama"
+                                placeholder="Nama lengkap Anda">
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label">Email</label>
-                            <input type="email" class="form-control" placeholder="email@example.com">
+                            <input type="email" class="form-control" name="email"
+                                placeholder="email@example.com">
                         </div>
 
                         <div class="mb-3">
                             <label>Password</label>
                             <div class="password-wrapper">
-                                <input type="password" id="passwordReg" class="form-control" placeholder="">
+                                <input type="password" name="password" id="passwordReg" class="form-control"
+                                    placeholder="">
 
                                 <!-- Tombol Generate Password -->
                                 <button type="button" class="btn btn-sm btn-outline-secondary generate-password"
@@ -169,7 +185,8 @@
                         <div class="mb-3">
                             <label>Ulangi Password</label>
                             <div class="password-wrapper">
-                                <input type="password" id="passwordRepeatReg" class="form-control" placeholder="">
+                                <input type="password" name="password_confirmation" id="passwordRepeatReg"
+                                    class="form-control" placeholder="">
                                 <span class="toggle-password" data-target="passwordRepeatReg"
                                     data-bs-toggle="tooltip" data-bs-placement="top" title="Lihat Password">
                                     <i class="fa-solid fa-eye"></i>
@@ -186,11 +203,11 @@
                             atau
                         </div>
 
-                        <button type="button" class="btn btn-google w-100 py-2">
+                        <a href="{{ route('google.login') }}" class="btn btn-google w-100 py-2">
                             <img src="https://developers.google.com/identity/images/g-logo.png" width="18"
                                 class="me-2">
                             Daftar dengan Google
-                        </button>
+                        </a>
 
                         <p class="text-center mt-4 mb-0">
                             Sudah punya akun?
@@ -209,6 +226,37 @@
 </body>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-@vite(['resources/js/auth/login.js'])
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+@if (session('toast_error'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'error',
+                title: '{{ session('toast_error') }}',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true
+            });
+        });
+    </script>
+@endif
+@if (session('toast_success'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: '{{ session('toast_success') }}',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true
+            });
+        });
+    </script>
+@endif
+<script src="{{ asset('assets/js/login.js') }}"></script>
 
 </html>
